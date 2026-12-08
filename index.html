@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zehouani Espace Amine — Protection Antivirus Complète</title>
+<style>
+:root{--bg:#050b1a;--bg2:#0a1430;--card:#0d1b3d;--line:#1b2f63;--blue:#2f7bff;--cyan:#22d3ee;--green:#34f5a0;--text:#e8eefc;--muted:#93a4c8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green));z-index:200}
+#bg{position:fixed;inset:0;z-index:-1;opacity:.55}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 6%;transition:.3s}
+nav.scrolled{background:rgba(5,11,26,.85);backdrop-filter:blur(12px);padding:12px 6%;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-style:normal;box-shadow:0 0 18px rgba(34,211,238,.5)}
+.links{display:flex;gap:28px;align-items:center}
+.links a{color:var(--muted);transition:.2s}
+.links a:hover{color:var(--cyan)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:1rem}
+.btn{display:inline-block;position:relative;overflow:hidden;padding:13px 26px;border-radius:12px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s;font-size:1rem;color:#fff}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 8px 28px rgba(47,123,255,.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(34,211,238,.5)}
+.btn-ghost{border-color:var(--line);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::after{left:130%}
+section{padding:100px 6%}
+.wrap{max-width:1150px;margin:auto}
+.center{text-align:center}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+.sub{color:var(--muted);max-width:620px;margin:0 auto 50px}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.badge{display:inline-block;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(47,123,255,.12);color:var(--cyan);font-size:.85rem;margin-bottom:20px;animation:glow 2.5s infinite}
+@keyframes glow{50%{box-shadow:0 0 18px rgba(34,211,238,.45)}}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.1;margin-bottom:20px}
+.hero p{color:var(--muted);font-size:1.1rem;margin-bottom:30px;max-width:520px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.mini{display:flex;gap:22px;color:var(--muted);font-size:.9rem;flex-wrap:wrap}
+.mini span::before{content:"✓ ";color:var(--green);font-weight:700}
+.radar{position:relative;width:min(380px,80vw);aspect-ratio:1;margin:auto;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(34,211,238,.35)}
+.ring:nth-child(1){inset:0;animation:pulse 3s infinite}
+.ring:nth-child(2){inset:12%;animation:pulse 3s .6s infinite}
+.ring:nth-child(3){inset:24%;animation:pulse 3s 1.2s infinite}
+@keyframes pulse{0%{transform:scale(.92);opacity:.3}50%{transform:scale(1);opacity:1}100%{transform:scale(.92);opacity:.3}}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(34,211,238,.45),transparent 25%);animation:spin 3.5s linear infinite;mask:radial-gradient(circle,#000 98%,transparent 100%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shield{position:relative;width:46%;filter:drop-shadow(0 0 22px rgba(52,245,160,.6));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.status{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;white-space:nowrap;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:blink 1.4s infinite}
+.status.scan .dot{background:#ffc247;box-shadow:0 0 12px #ffc247}
+@keyframes blink{50%{opacity:.35}}
+.status small{display:block;color:var(--muted);font-size:.75rem;line-height:1.2}
+.status b{font-size:.92rem}
+/* stats */
+.stats{padding:50px 6%;background:var(--bg2);border-block:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat b{display:block;font-size:2.3rem;color:var(--cyan)}
+.stat span{color:var(--muted)}
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:linear-gradient(160deg,var(--card),#09142e);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 18px 40px rgba(34,211,238,.18)}
+.ico{font-size:1.8rem;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:rgba(47,123,255,.15);margin-bottom:16px;transition:.3s}
+.card:hover .ico{transform:rotate(-8deg) scale(1.1);background:rgba(34,211,238,.2)}
+.card h3{margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+/* pricing */
+.toggle{display:inline-flex;align-items:center;gap:14px;margin-bottom:46px;color:var(--muted)}
+.sw{width:60px;height:32px;border-radius:99px;background:var(--card);border:1px solid var(--line);position:relative;cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));transition:.3s}
+.sw.on::after{left:31px}
+.save{background:rgba(52,245,160,.15);color:var(--green);padding:3px 10px;border-radius:99px;font-size:.8rem;font-weight:700}
+.on-label{color:var(--text);font-weight:700}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;align-items:stretch}
+.plan{position:relative;text-align:left;display:flex;flex-direction:column}
+.plan.pop{border-color:var(--cyan);transform:scale(1.04);box-shadow:0 0 40px rgba(34,211,238,.2)}
+.plan.pop:hover{transform:scale(1.04) translateY(-8px)}
+.tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--blue),var(--green));color:#031022;font-weight:800;font-size:.78rem;padding:5px 16px;border-radius:99px;white-space:nowrap}
+.price{font-size:3rem;font-weight:800;margin:14px 0 4px;transition:.25s}
+.price small{font-size:1rem;color:var(--muted);font-weight:400}
+.price.flip{transform:translateY(-8px);opacity:0}
+.billed{color:var(--muted);font-size:.85rem;margin-bottom:20px;min-height:22px}
+.plan ul{list-style:none;margin-bottom:26px;flex:1}
+.plan li{padding:7px 0;color:var(--muted);border-bottom:1px solid rgba(27,47,99,.6)}
+.plan li::before{content:"✓";color:var(--green);margin-right:10px;font-weight:700}
+.plan li.no{opacity:.45}
+.plan li.no::before{content:"–";color:var(--muted)}
+.plan .btn{text-align:center}
+.guar{margin-top:34px;color:var(--muted)}
+/* testimonials */
+.stars{color:#ffc247;margin-bottom:10px;letter-spacing:3px}
+.who{margin-top:16px;display:flex;gap:12px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--green));display:grid;place-items:center;font-weight:800;color:#031022}
+.who small{color:var(--muted);display:block}
+/* faq */
+.faq{max-width:820px;margin:auto}
+.q{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;background:var(--card);overflow:hidden;transition:border-color .3s}
+.q.open{border-color:var(--cyan)}
+.q button{width:100%;background:none;border:0;color:var(--text);text-align:left;font-size:1.05rem;font-weight:600;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:inherit}
+.q .pl{font-size:1.6rem;color:var(--cyan);transition:transform .35s;flex:none}
+.q.open .pl{transform:rotate(135deg)}
+.ans{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.ans p{padding:0 24px 22px;color:var(--muted)}
+/* final cta */
+.final{margin:0 6% 80px;border-radius:28px;padding:70px 6%;text-align:center;background:linear-gradient(135deg,#0b2a6b,#0a5a7a 60%,#0b7a5a);position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07);top:-160px;right:-100px;animation:float 6s ease-in-out infinite}
+.final h2,.final p,.final .cta{position:relative}
+.final p{margin-bottom:28px;color:#d3e6ff}
+.final .cta{justify-content:center;margin:0}
+footer{border-top:1px solid var(--line);padding:50px 6% 30px;background:var(--bg2)}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;max-width:1150px;margin:auto}
+footer h4{margin-bottom:12px}
+footer a{display:block;color:var(--muted);padding:3px 0}
+footer a:hover{color:var(--cyan)}
+.copy{text-align:center;color:var(--muted);margin-top:34px;font-size:.85rem}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:860px){
+.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta,.mini{justify-content:center}
+.stats .wrap{grid-template-columns:repeat(2,1fr)}
+.links{position:fixed;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:24px;gap:18px;transform:translateY(-130%);transition:.35s;border-bottom:1px solid var(--line)}
+.links.show{transform:none}.burger{display:block}
+.plan.pop,.plan.pop:hover{transform:none}
+.fgrid{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="bg"></canvas>
+
+<nav id="nav">
+  <a href="#top" class="logo"><i>🛡️</i> Zehouani Espace Amine</a>
+  <div class="links" id="links">
+    <a href="#fonctionnalites">Fonctionnalités</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#avis">Avis</a>
+    <a href="#faq">FAQ</a>
+    <a href="#tarifs" class="btn btn-primary" style="padding:9px 20px">Télécharger</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu">Menu</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge">● Nouvelle version 2025 disponible</span>
+      <h1>Une protection <span class="grad">totale</span> pour tous vos appareils</h1>
+      <p>Zehouani Espace Amine bloque virus, ransomwares et menaces web en temps réel. Simple à installer, léger, et pensé pour protéger votre vie numérique sans ralentir votre ordinateur.</p>
+      <div class="cta">
+        <a href="#tarifs" class="btn btn-primary">Télécharger gratuitement</a>
+        <a href="#tarifs" class="btn btn-ghost">Voir les offres</a>
+      </div>
+      <div class="mini"><span>Sans carte bancaire</span><span>Installation en 2 min</span></div>
+    </div>
+    <div class="radar">
+      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      <div class="sweep"></div>
+      <svg class="shield" viewBox="0 0 100 115"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#34f5a0"/></linearGradient></defs><path d="M50 4 6 20v32c0 30 19 48 44 59 25-11 44-29 44-59V20z" fill="url(#g)"/><path d="m31 57 14 14 27-30" fill="none" stroke="#031022" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="status" id="status"><span class="dot"></span><div><small>Appareil protégé</small><b id="stxt">Aucune menace détectée</b></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat rv"><b data-count="2.4" data-dec="1" data-suffix=" M+">0</b><span>Appareils protégés</span></div>
+    <div class="stat rv d1"><b data-count="99.9" data-dec="1" data-suffix=" %">0</b><span>Taux de détection</span></div>
+    <div class="stat rv d2"><b data-count="150" data-suffix="+">0</b><span>Pays couverts</span></div>
+    <div class="stat rv d3"><b>24/7</b><span>Support client</span></div>
+  </div>
+</div>
+
+<section id="fonctionnalites">
+  <div class="wrap center">
+    <h2 class="rv">Tout ce dont vous avez besoin pour <span class="grad">rester en sécurité</span></h2>
+    <p class="sub rv">Une suite complète de protections réunies dans une interface simple et intuitive.</p>
+    <div class="grid4">
+      <div class="card rv"><div class="ico">⚡</div><h3>Protection en temps réel</h3><p>Surveillance continue de chaque fichier et processus, 24h/24.</p></div>
+      <div class="card rv d1"><div class="ico">🔒</div><h3>Bouclier anti-ransomware</h3><p>Vos fichiers sont protégés contre le chiffrement malveillant.</p></div>
+      <div class="card rv d2"><div class="ico">🌐</div><h3>Bouclier web</h3><p>Bloque les sites de phishing et les téléchargements dangereux.</p></div>
+      <div class="card rv d3"><div class="ico">🕵️</div><h3>Outils de confidentialité</h3><p>Protégez vos données personnelles et votre vie privée en ligne.</p></div>
+      <div class="card rv"><div class="ico">🚀</div><h3>Ultra léger</h3><p>Un moteur optimisé qui garde votre PC rapide, même pendant l'analyse.</p></div>
+      <div class="card rv d1"><div class="ico">🧠</div><h3>Détection par IA</h3><p>Repère les menaces inconnues grâce à l'analyse comportementale.</p></div>
+      <div class="card rv d2"><div class="ico">📱</div><h3>Multi-appareils</h3><p>Windows, Mac, Android et iOS avec une seule licence.</p></div>
+      <div class="card rv d3"><div class="ico">💬</div><h3>Support 24/7</h3><p>Une équipe humaine disponible à tout moment, en français.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs" style="background:var(--bg2)">
+  <div class="wrap center">
+    <h2 class="rv">Des offres <span class="grad">simples et transparentes</span></h2>
+    <p class="sub rv">Commencez gratuitement, évoluez quand vous voulez. Sans engagement.</p>
+    <div class="toggle rv">
+      <span id="lm" class="on-label">Mensuel</span>
+      <div class="sw" id="sw" role="switch" aria-checked="false" tabindex="0"></div>
+      <span id="la">Annuel</span><span class="save">-20 %</span>
+    </div>
+    <div class="prices">
+      <div class="card plan rv">
+        <h3>Gratuit</h3><p>L'essentiel pour démarrer.</p>
+        <div class="price" data-m="0" data-a="0">0 €<small>/mois</small></div>
+        <div class="billed">Gratuit pour toujours</div>
+        <ul><li>Analyse antivirus manuelle</li><li>1 appareil</li><li>Bouclier web de base</li><li class="no">Protection en temps réel</li><li class="no">Anti-ransomware</li></ul>
+        <a href="#" class="btn btn-ghost">Télécharger gratuitement</a>
+      </div>
+      <div class="card plan pop rv d1">
+        <span class="tag">⭐ Le plus populaire</span>
+        <h3>Premium</h3><p>La protection la plus complète.</p>
+        <div class="price" data-m="7.99" data-a="7.99">7,99 €<small>/mois</small></div>
+        <div class="billed"></div>
+        <ul><li>Tout Essentiel inclus</li><li>Jusqu'à 10 appareils</li><li>Détection par IA avancée</li><li>VPN illimité</li><li>Gestionnaire de mots de passe</li><li>Support prioritaire 24/7</li></ul>
+        <a href="#" class="btn btn-primary">Choisir Premium</a>
+      </div>
+      <div class="card plan rv d2">
+        <h3>Essentiel</h3><p>Idéal pour un usage quotidien.</p>
+        <div class="price" data-m="3.99" data-a="3.99">3,99 €<small>/mois</small></div>
+        <div class="billed"></div>
+        <ul><li>Protection en temps réel</li><li>Bouclier anti-ransomware</li><li>Bouclier web complet</li><li>3 appareils</li><li class="no">VPN illimité</li></ul>
+        <a href="#" class="btn btn-ghost">Choisir Essentiel</a>
+      </div>
+    </div>
+    <p class="guar rv">🛡️ Garantie satisfait ou remboursé 30 jours</p>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap center">
+    <h2 class="rv">Ils nous font <span class="grad">confiance</span></h2>
+    <p class="sub rv">Plus de 2 millions d'utilisateurs protégés dans le monde.</p>
+    <div class="grid4" style="text-align:left">
+      <div class="card rv"><div class="stars">★★★★★</div><p>« Installation en deux minutes et mon PC n'a jamais été aussi rapide. Je recommande. »</p><div class="who"><div class="av">S</div><div><b>Sarah L.</b><small>Graphiste</small></div></div></div>
+      <div class="card rv d1"><div class="stars">★★★★★</div><p>« Le bouclier anti-ransomware m'a sauvé un fichier client critique. Excellent. »</p><div class="who"><div class="av">K</div><div><b>Karim B.</b><small>Chef d'entreprise</small></div></div></div>
+      <div class="card rv d2"><div class="stars">★★★★★</div><p>« Un support réactif, en français, à toute heure. Rien à dire. »</p><div class="who"><div class="av">M</div><div><b>Maëlle D.</b><small>Étudiante</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg2)">
+  <div class="wrap center">
+    <h2 class="rv">Questions <span class="grad">fréquentes</span></h2>
+    <p class="sub rv">Vous avez un doute ? Voici les réponses essentielles.</p>
+    <div class="faq" style="text-align:left">
+      <div class="q rv"><button>Comment fonctionne la protection en temps réel ? <span class="pl">+</span></button><div class="ans"><p>Notre moteur analyse chaque fichier, programme et page web au moment où vous y accédez, en combinant signatures connues et détection comportementale par IA pour bloquer les menaces avant qu'elles agissent.</p></div></div>
+      <div class="q rv"><button>Quels appareils sont compatibles ? <span class="pl">+</span></button><div class="ans"><p>Zehouani Espace Amine fonctionne sur Windows, macOS, Android et iOS. Une seule licence Premium couvre jusqu'à 10 appareils.</p></div></div>
+      <div class="q rv"><button>Est-ce que ça ralentit mon ordinateur ? <span class="pl">+</span></button><div class="ans"><p>Non. Le moteur est conçu pour être très léger : les analyses lourdes sont réalisées en arrière-plan quand votre appareil est peu utilisé.</p></div></div>
+      <div class="q rv"><button>Mes données restent-elles confidentielles ? <span class="pl">+</span></button><div class="ans"><p>Oui. Nous n'analysons que les informations techniques nécessaires à la sécurité. Vos fichiers personnels ne sont ni lus, ni revendus, ni partagés avec des tiers.</p></div></div>
+      <div class="q rv"><button>Y a-t-il un essai gratuit ? <span class="pl">+</span></button><div class="ans"><p>L'offre Gratuit est disponible sans limite de durée et sans carte bancaire. Vous pouvez passer à une offre payante à tout moment.</p></div></div>
+      <div class="q rv"><button>Puis-je être remboursé ? <span class="pl">+</span></button><div class="ans"><p>Oui, toutes les offres payantes sont couvertes par une garantie satisfait ou remboursé de 30 jours, sans justification.</p></div></div>
+      <div class="q rv"><button>Comment contacter le support ? <span class="pl">+</span></button><div class="ans"><p>Notre équipe est disponible 24h/24 et 7j/7 par chat et par e-mail, en français. Les abonnés Premium bénéficient d'une prise en charge prioritaire.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="final rv" style="margin-top:80px">
+  <h2>Prêt à sécuriser vos appareils ?</h2>
+  <p>Rejoignez plus de 2 millions d'utilisateurs qui font confiance à Zehouani Espace Amine.</p>
+  <div class="cta"><a href="#tarifs" class="btn btn-primary" style="background:#fff;color:#0b2a6b">Télécharger maintenant</a><a href="#tarifs" class="btn btn-ghost">Comparer les offres</a></div>
+</div>
+
+<footer>
+  <div class="fgrid">
+    <div><div class="logo"><i>🛡️</i> Zehouani Espace Amine</div><p style="color:var(--muted);margin-top:12px;max-width:280px">La protection antivirus simple, légère et efficace pour toute la famille.</p></div>
+    <div><h4>Produit</h4><a href="#fonctionnalites">Fonctionnalités</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a></div>
+    <div><h4>Société</h4><a href="#avis">Avis clients</a><a href="#faq">Support</a><a href="#top">À propos</a></div>
+    <div><h4>Légal</h4><a href="#top">Mentions légales</a><a href="#top">Confidentialité</a><a href="#top">CGV</a></div>
+  </div>
+  <p class="copy">© 2025 Zehouani Espace Amine. Tous droits réservés.</p>
+</footer>
+
+<script>
+// nav + progress
+const nav=document.getElementById('nav'),prog=document.getElementById('progress');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>30);
+ prog.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'});
+document.getElementById('burger').onclick=()=>document.getElementById('links').classList.toggle('show');
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('show')));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
+ const el=e.target,end=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,suf=el.dataset.suffix||'';let t0=null;
+ const step=t=>{t0=t0||t;const p=Math.min((t-t0)/1800,1),v=end*(1-Math.pow(1-p,3));
+  el.textContent=v.toFixed(dec).replace('.',',')+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+// scan status
+const st=document.getElementById('status'),tx=document.getElementById('stxt');let sc=false;
+setInterval(()=>{sc=!sc;st.classList.toggle('scan',sc);tx.textContent=sc?'Analyse en cours…':'Aucune menace détectée'},3200);
+// pricing toggle
+const sw=document.getElementById('sw'),lm=document.getElementById('lm'),la=document.getElementById('la');
+function fmt(n){return n.toFixed(2).replace('.',',')}
+function setBilling(annual){
+ sw.classList.toggle('on',annual);sw.setAttribute('aria-checked',annual);
+ lm.classList.toggle('on-label',!annual);la.classList.toggle('on-label',annual);
+ document.querySelectorAll('.plan').forEach(p=>{
+  const pr=p.querySelector('.price'),bl=p.querySelector('.billed'),m=+pr.dataset.m;
+  if(m===0)return;
+  pr.classList.add('flip');
+  setTimeout(()=>{const v=annual?m*0.8:m;
+   pr.innerHTML=fmt(v)+' €<small>/mois</small>';
+   bl.textContent=annual?'Facturé '+fmt(v*12)+' € par an (-20 %)':'Facturé mensuellement';
+   pr.classList.remove('flip')},220)})}
+sw.onclick=()=>setBilling(!sw.classList.contains('on'));
+sw.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sw.click()}};
+setBilling(false);
+// FAQ accordion
+document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{
+ const q=b.parentElement,open=q.classList.contains('open');
+ document.querySelectorAll('.q').forEach(x=>{x.classList.remove('open');x.querySelector('.ans').style.maxHeight=0});
+ if(!open){q.classList.add('open');const a=q.querySelector('.ans');a.style.maxHeight=a.scrollHeight+'px'}});
+// animated network background
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,pts=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;pts=Array.from({length:Math.min(70,W/18)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+rs();addEventListener('resize',rs);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+(function draw(){cx.clearRect(0,0,W,H);
+ pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+  cx.fillStyle='rgba(34,211,238,.7)';cx.beginPath();cx.arc(p.x,p.y,1.6,0,7);cx.fill();
+  for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+   if(d<130){cx.strokeStyle='rgba(47,123,255,'+(.25*(1-d/130))+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});
+ requestAnimationFrame(draw)})()}
+</script>
+</body>
+</html>
